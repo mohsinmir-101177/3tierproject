@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>To-Do App</title></head>
+<body>
+  <h1>My To-Do List</h1>
+  <ul id="list"></ul>
+  <script>
+    fetch('http://localhost:3000/api/todos')
+      .then(res => res.json())
+      .then(todos => {
+        document.getElementById('list').innerHTML =
+          todos.map(t => `<li>${t}</li>`).join('');
+      });
+  </script>
+</body>
+</html>
